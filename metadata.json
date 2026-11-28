@@ -1,0 +1,6 @@
+{
+  "name": "Bitruvius Lite Pose Studio",
+  "description": "Pose the 43-joint Bitruvius mannequin on an archival proportional grid.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,427 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+  --studio-night: 267 31% 8%;
+  --studio-plum: 276 38% 13%;
+  --studio-panel: 274 33% 16%;
+  --studio-paper: 38 19% 82%;
+  --studio-ink: 274 42% 96%;
+  --studio-muted: 270 17% 68%;
+  --studio-lilac: 276 76% 83%;
+  --studio-jade: 149 40% 57%;
+  --studio-rule: 275 26% 35%;
+}
+
+.dark {
+  color-scheme: dark;
+  --studio-night: 267 31% 8%;
+  --studio-plum: 276 38% 13%;
+  --studio-panel: 274 33% 16%;
+  --studio-paper: 38 19% 82%;
+  --studio-ink: 274 42% 96%;
+  --studio-muted: 270 17% 68%;
+  --studio-lilac: 276 76% 83%;
+  --studio-jade: 149 40% 57%;
+  --studio-rule: 275 26% 35%;
+}
+
+@font-face {
+  font-family: "UMTypewriter";
+  src: url("/fonts/UMTypewriter-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UMTypewriter";
+  src: url("/fonts/UMTypewriter-Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UMTypewriter";
+  src: url("/fonts/UMTypewriter-Italic.otf") format("opentype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitstream Vera Sans Mono";
+  src: url("/fonts/VeraMono.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bitstream Vera Sans Mono";
+  src: url("/fonts/VeraMono-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    min-height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: "Bitstream Vera Sans Mono", ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+    background-color: hsl(var(--studio-night));
+    color: hsl(var(--studio-ink));
+    overflow: hidden;
+  }
+}
+
+.font-typewriter {
+  font-family: "UMTypewriter", "Courier New", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-vera {
+  font-family: "Bitstream Vera Sans Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The studio reads like a quiet instrument case around a live archival plate. */
+.pose-studio {
+  background:
+    radial-gradient(ellipse at 50% -35%, rgba(102, 62, 120, 0.28), transparent 58%),
+    hsl(var(--studio-night));
+  color: hsl(var(--studio-ink));
+  isolation: isolate;
+}
+
+.pose-studio::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.12;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.025) 0,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  mix-blend-mode: screen;
+}
+
+.studio-header,
+.studio-footer {
+  color: hsl(var(--studio-ink));
+  background:
+    linear-gradient(90deg, rgba(74, 41, 86, 0.38), transparent 40%),
+    hsl(var(--studio-plum));
+  border-color: rgba(225, 211, 235, 0.15);
+  box-shadow: 0 10px 24px rgba(9, 4, 12, 0.18);
+}
+
+.studio-header {
+  min-height: 54px;
+  padding-inline: clamp(14px, 2.3vw, 34px);
+}
+
+.studio-footer {
+  min-height: 46px;
+  padding-inline: clamp(14px, 2.3vw, 34px);
+  box-shadow: 0 -8px 24px rgba(9, 4, 12, 0.12);
+}
+
+.studio-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.12em;
+}
+
+.studio-seal {
+  width: 23px;
+  height: 23px;
+  border: 1px solid rgba(216, 180, 254, 0.58);
+  color: #d8b4fe;
+  display: inline-grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+  transform: rotate(45deg);
+}
+
+.studio-seal span {
+  transform: rotate(-45deg);
+}
+
+.studio-control {
+  border-radius: 2px;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease;
+}
+
+.studio-control:focus-visible {
+  outline: 2px solid #a7d7b4;
+  outline-offset: 2px;
+}
+
+[data-stage-viewport="true"] {
+  background-color: #c9c2b9;
+}
+
+@media (max-width: 640px) {
+  .studio-header {
+    min-height: 48px;
+    padding-inline: 10px;
+  }
+
+  .studio-footer {
+    min-height: 42px;
+    padding-inline: 10px;
+  }
+
+  .studio-seal {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* Soft paper edge-sweep animation (supple leaf turning across the symmetrical window) */
+@keyframes paperTurnNext {
+  0% {
+    transform: translateX(0%) scaleX(1);
+    opacity: 0.96;
+  }
+  45% {
+    transform: translateX(-48%) scaleX(0.32);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(-100%) scaleX(0.06);
+    opacity: 0;
+  }
+}
+
+@keyframes paperTurnPrev {
+  0% {
+    transform: translateX(0%) scaleX(1);
+    opacity: 0.96;
+  }
+  45% {
+    transform: translateX(48%) scaleX(0.32);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translateX(100%) scaleX(0.06);
+    opacity: 0;
+  }
+}
+
+/* Hard cover board-swing animation (rigid hinge without soft curl) */
+@keyframes coverTurnNext {
+  0% {
+    transform: perspective(1800px) rotateY(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(1800px) rotateY(-88deg);
+    opacity: 0.08;
+  }
+}
+
+@keyframes coverTurnPrev {
+  0% {
+    transform: perspective(1800px) rotateY(-88deg);
+    opacity: 0.08;
+  }
+  100% {
+    transform: perspective(1800px) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* Border edge shimmer/settle on resize or turn */
+@keyframes edgeRimSweepNext {
+  0% {
+    transform: translateX(100%);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes edgeRimSweepPrev {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translateX(0%);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-paper-next {
+  transform-origin: left center;
+  animation: paperTurnNext 420ms steps(10, end) forwards;
+}
+
+.animate-paper-prev {
+  transform-origin: right center;
+  animation: paperTurnPrev 420ms steps(10, end) forwards;
+}
+
+.animate-cover-next {
+  transform-origin: left center;
+  animation: coverTurnNext 480ms steps(12, end) forwards;
+}
+
+.animate-cover-prev {
+  transform-origin: left center;
+  animation: coverTurnPrev 480ms steps(12, end) forwards;
+}
+
+.animate-edge-sweep-next {
+  animation: edgeRimSweepNext 420ms steps(10, end) forwards;
+}
+
+.animate-edge-sweep-prev {
+  animation: edgeRimSweepPrev 420ms steps(10, end) forwards;
+}
+
+@keyframes warningFlash {
+  0%,
+  100% {
+    color: #ff006e;
+    fill: #ff006e;
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(255, 0, 110, 0.45);
+  }
+  50% {
+    color: #e11d74;
+    fill: #e11d74;
+    opacity: 0.28;
+    text-shadow: none;
+  }
+}
+
+.animate-warning-flash {
+  animation: warningFlash 0.72s ease-in-out infinite;
+}
+
+@keyframes planquetteDwellFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes planquetteArcRingFill {
+  from {
+    stroke-dashoffset: 125.66;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes optimizingRed {
+  0%,
+  100% {
+    color: #ef4444;
+    fill: #ef4444;
+    opacity: 1;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.48);
+  }
+  50% {
+    color: #dc2626;
+    fill: #dc2626;
+    opacity: 0.35;
+    text-shadow: none;
+  }
+}
+
+.animate-optimizing-red {
+  animation: optimizingRed 0.65s ease-in-out infinite;
+}
+
+@keyframes introFocusBeacon {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: scale(1.18);
+    opacity: 0.25;
+  }
+}
+
+.animate-focus-beacon {
+  animation: introFocusBeacon 1.6s ease-in-out infinite;
+}
+
+@keyframes planquetteIdleCountdown {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes canvasGuidesFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-canvas-guides {
+  animation: canvasGuidesFadeIn 520ms ease-out forwards;
+}
+
+.cursor-hidden-active,
+.cursor-hidden-active * {
+  cursor: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-paper-next,
+  .animate-paper-prev,
+  .animate-cover-next,
+  .animate-cover-prev,
+  .animate-edge-sweep-next,
+  .animate-edge-sweep-prev,
+  .animate-warning-flash,
+  .animate-optimizing-red,
+  .animate-focus-beacon,
+  .animate-canvas-guides {
+    animation: none !important;
+    transition: none !important;
+  }
+}
